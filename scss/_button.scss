@@ -1,0 +1,55 @@
+@use "tokens" as *;
+
+.button {
+  position: relative;
+  isolation: isolate; // keeps the gradient layer between the background and the text
+  width: 100%;
+  min-height: 56px;
+  padding: $space-200;
+  border: 0;
+  border-radius: $radius;
+  font-weight: $bold;
+  color: $white;
+  background-color: $blue-800;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+
+  // Gradients can't transition, so a gradient layer fades in instead
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: $gradient;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  @mixin active {
+    box-shadow: $shadow-button;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @include active;
+    }
+  }
+
+  &:focus-visible {
+    @include active;
+    outline: 2px solid $blue-800;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before {
+      transition: none;
+    }
+  }
+}

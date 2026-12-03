@@ -1,0 +1,39 @@
+// Colors, type and shadows from the Figma file; desktop and mobile spacing from the starter JPGs.
+$white: #fff;
+$grey: #949494;
+$blue-800: #242742;
+$blue-700: #36384d;
+$red: #ff6155;
+$red-100: #ffe7e6;
+$red-700: #c4281c; // not in the design: $red is 2.5:1 as text on $red-100, this is 4.9:1
+
+$gradient: linear-gradient(90deg, #ff527b, #ff6a3a);
+$shadow-card: 0 15px 60px rgb(0 0 0 / 25%);
+$shadow-button: 0 16px 32px rgb(255 97 85 / 50%);
+
+$font: "Roboto", sans-serif;
+$regular: 400;
+$bold: 700;
+
+$fs-title: 2.5rem; // 40px
+$fs-title-lg: 3.5rem; // 56px
+$fs-body: 1rem; // 16px
+$fs-label: 0.75rem; // 12px
+
+$space-100: 0.5rem;
+$space-200: 1rem;
+$space-300: 1.5rem;
+$space-500: 2.5rem;
+
+// px on purpose: side insets must not grow with the text, or 200% text has no room on a phone
+$inset: 24px;
+$inset-tablet: 40px;
+$inset-desktop: 64px;
+
+$radius-card: 36px;
+$radius: 8px;
+
+// em, so the layout also responds to the user's default font size.
+// index.html repeats both values in <picture>.
+$bp-tablet: 42.5em; // 680px: the 608px card plus room around it
+$bp-desktop: 64em; // 1024px

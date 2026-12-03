@@ -1,0 +1,81 @@
+@use "tokens" as *;
+
+.signup {
+  @media (min-width: $bp-tablet) {
+    width: 100%;
+    max-width: 608px;
+    padding: 42px $inset-tablet;
+    border-radius: $radius-card;
+    background-color: $white;
+    box-shadow: $shadow-card;
+  }
+
+  @media (min-width: $bp-desktop) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: center;
+    gap: $inset-desktop;
+    max-width: 928px;
+    padding: 24px 24px 24px $inset-desktop;
+  }
+}
+
+// The image is decorative, so showing it second on desktop changes nothing for screen readers
+.signup picture {
+  @media (min-width: $bp-desktop) {
+    order: 1;
+  }
+}
+
+.signup__image {
+  width: 100%;
+  height: auto;
+  max-height: 50vh; // leaves room for the form on landscape phones
+  object-fit: cover;
+
+  @media (min-width: $bp-tablet) {
+    max-height: none;
+    clip-path: inset(
+      1px round 15px
+    ); // hides the dark hairline in the supplied tablet SVG
+  }
+
+  @media (min-width: $bp-desktop) {
+    clip-path: none;
+  }
+}
+
+.signup__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-300;
+  max-width: 33rem;
+  margin-inline: auto;
+  padding: $space-500 $inset 0;
+
+  @media (min-width: $bp-tablet) {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  @media (min-width: $bp-desktop) {
+    padding-block: 0;
+  }
+}
+
+.signup__list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-left: 37px;
+    background: url("../assets/images/icon-list.svg") no-repeat 0
+      calc((1.5em - 21px) / 2); // centered on the first line
+  }
+
+  @media (min-width: $bp-tablet) and (max-width: #{$bp-desktop - 0.01em}) {
+    gap: $space-100;
+  }
+}

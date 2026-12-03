@@ -1,0 +1,90 @@
+@use "tokens" as *;
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: $regular;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/Roboto-Bold.ttf") format("truetype");
+  font-weight: $bold;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+// The sections set their own display, which would override the attribute
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-family: $font;
+  font-size: $fs-body;
+  line-height: 1.5;
+  color: $blue-800;
+  background-color: $white;
+
+  @media (min-width: $bp-tablet) {
+    grid-template-rows: auto;
+    background-color: $blue-700;
+  }
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  // main and the footer share one cell, so the footer does not push the card up.
+  // The padding of main keeps the footer clear of the card.
+  @media (min-width: $bp-tablet) {
+    grid-area: 1 / 1;
+    place-items: center;
+    align-content: center;
+    padding: 4rem $inset;
+  }
+}
+
+.title {
+  font-size: min(
+    #{$fs-title},
+    15vw
+  ); // the cap only applies to very large text on a phone
+  font-weight: $bold;
+  line-height: 1;
+  overflow-wrap: break-word;
+
+  @media (min-width: $bp-tablet) {
+    font-size: $fs-title-lg;
+  }
+
+  // Focused by script only, so it is not a control and needs no ring
+  &:focus {
+    outline: none;
+  }
+}
