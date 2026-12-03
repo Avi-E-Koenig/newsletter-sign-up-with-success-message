@@ -35,9 +35,8 @@
 
   @media (min-width: $bp-tablet) {
     max-height: none;
-    clip-path: inset(
-      1px round 15px
-    ); // hides the dark hairline in the supplied tablet SVG
+    // Hides the dark hairline in the supplied tablet SVG
+    clip-path: inset(2px 1px round 15px);
   }
 
   @media (min-width: $bp-desktop) {
