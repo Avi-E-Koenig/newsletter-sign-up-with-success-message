@@ -39,7 +39,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: added after submission
+- Solution URL: [Newsletter sign-up form on Frontend Mentor](https://www.frontendmentor.io/solutions/newsletter-form-with-sass-typescript-and-accessible-validation-vqs3fcZBde)
 - Repository URL: [github.com/Avi-E-Koenig/newsletter-sign-up-with-success-message](https://github.com/Avi-E-Koenig/newsletter-sign-up-with-success-message)
 - Live Site URL: [avi-e-koenig.github.io/newsletter-sign-up-with-success-message](https://avi-e-koenig.github.io/newsletter-sign-up-with-success-message/)
 
