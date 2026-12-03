@@ -66,7 +66,7 @@ npm run build
 npm run serve
 ```
 
-`npm run watch:css` and `npm run watch:js` rebuild on change.
+`npm run build` compiles `scss/main.scss` to `css/main.css` and `src/main.ts` to `js/main.js`, the two files `index.html` loads. `npm run watch:css` and `npm run watch:js` rebuild on change.
 
 ### What I learned
 
@@ -84,7 +84,7 @@ function getEmailError({ validity }: HTMLInputElement): string {
 
 **Errors at the right moment.** Nothing shows before the first submit. After a failed one, focus goes to the field, and the message disappears as soon as the email is valid. The field is linked to its message with `aria-describedby`, the message is a polite live region, and the error styles read `aria-invalid`.
 
-**Focus needs a new home when content is swapped.** Submitting hides the button that had focus. The script moves focus to the success heading, and back to the email field after "Dismiss message".
+**Focus needs a new home when content is swapped.** Submitting hides the button that had focus. The script moves focus to the success heading, and back to the email field after "Dismiss message". The heading has `tabindex="-1"`, so only the script can focus it. It is not a control, so it shows no focus ring; the button after it does.
 
 **Gradients can't transition.** The button's hover and focus gradient is a `::before` layer that fades in with `opacity`.
 
